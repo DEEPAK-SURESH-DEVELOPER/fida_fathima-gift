@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap");
+
+/* ---------- landing: her name inside a beating heart ---------- */
+.floaters { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.fl { position: absolute; bottom: -60px; font-size: var(--s); opacity: 0; animation: rise var(--d) var(--dl) linear infinite; }
+@keyframes rise { 0% { transform: translateY(0) rotate(-8deg); opacity: 0; } 12% { opacity: .75; } 100% { transform: translateY(-115vh) rotate(14deg); opacity: 0; } }
+.gate { position: relative; z-index: 2; }
+.heartname { position: relative; width: clamp(290px, 64vw, 500px); aspect-ratio: 108 / 98; margin: .2rem auto; display: grid; place-items: center; }
+.heart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 55%; filter: drop-shadow(0 0 16px #e8607a55); animation: beat 1.9s 3.2s ease-in-out infinite; }
+.heart path { fill: #e8607a00; stroke: url(#hg); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.8s .3s ease forwards, tint 1.6s 2.6s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes tint { to { fill: #e8607a22; } }
+@keyframes beat { 0%, 56%, 100% { transform: scale(1); } 14% { transform: scale(1.045); } 28% { transform: scale(1); } 42% { transform: scale(1.03); } }
+.gate .heartname h1 { position: relative; margin-top: -5%; display: grid; gap: .1em; font: italic 500 clamp(2.4rem, 9vw, 4.4rem) / 1 "Cormorant Garamond", serif; text-shadow: 0 0 24px #e8607a66; }
+.heartname .w { display: block; }
+.heartname .w span { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(16px) scale(.85); animation: ink .9s calc(1.7s + var(--i) * .1s) cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes ink { to { opacity: 1; filter: blur(0); transform: none; } }
+.gate .open { opacity: 0; animation: fade 1s 4s forwards; }
+@keyframes fade { to { opacity: 1; } }
+
+/* ---------- poster extras ---------- */
+.msg { min-height: 9em; }
+.cue { margin-top: 1.4rem; font: italic 400 1.1rem "Cormorant Garamond", serif; color: var(--gold); animation: bob 2.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(6px); } }
+
+/* ---------- the letter ---------- */
+.zone { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: calc(6vh + 2rem) 1rem 20vh; overflow: hidden; }
+.zone::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; animation: embers 50s linear infinite;
+  background: radial-gradient(circle, #d9b26a77 1px, transparent 1.6px) 0 0 / 90px 90px, radial-gradient(circle, #ffffff33 1px, transparent 1.5px) 40px 30px / 140px 140px; }
+@keyframes embers { to { background-position: 0 -900px, 40px -1400px; } }
+.pkt { --m: 240px; --f: 72px; position: relative; z-index: 1; width: min(90vw, 560px); cursor: pointer; color: #3a2815;
+  font: 500 clamp(1.45rem, 2.6vw, 1.75rem) / 1.65 Caveat, cursive; filter: drop-shadow(0 30px 40px #000c); animation: sway 7s ease-in-out infinite; }
+.pkt.o { cursor: default; animation: none; }
+@keyframes sway { 50% { transform: rotate(-.6deg) translateY(-4px); } }
+.pkt:focus-visible { outline: 2px solid var(--gold); outline-offset: 8px; }
+
+.paper { position: relative; animation: sweep 9s linear infinite;
+  background: linear-gradient(115deg, transparent 40%, #fff7de66 50%, transparent 60%) 0 0 / 250% 100%, radial-gradient(120% 90% at 50% 40%, #f4e7c8, #e8d5aa 70%, #d2b886); }
+@keyframes sweep { from { background-position: 0 0, 0 0; } to { background-position: 100% 0, 0 0; } }
+.paper::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .28; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.04 .8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .17 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"); }
+.paper::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(70% 60% at 30% 20%, #ffd98a, transparent 70%); animation: candle 4.5s ease-in-out infinite; }
+@keyframes candle { 0%, 100% { opacity: .45; } 30% { opacity: .9; } 55% { opacity: .6; } 75% { opacity: 1; } }
+.paper > * { position: relative; z-index: 1; }
+
+.mid { height: var(--m); z-index: 1; display: grid; place-items: center; text-align: center; box-shadow: inset 0 10px 12px -8px #6b4e2a77, inset 0 -10px 12px -8px #6b4e2a77; }
+.greet { opacity: 0; transition: opacity 1s .4s; font-size: 1.3em; font-weight: 700; }
+.o .greet { opacity: 1; }
+.flap { height: var(--f); z-index: 2; display: grid; place-items: center; text-align: center; box-shadow: 0 8px 14px -6px #4a331977;
+  transition: transform 1.4s cubic-bezier(.3, .8, .2, 1), margin 1.4s cubic-bezier(.3, .8, .2, 1); }
+.flap > div { opacity: 0; transition: opacity .5s .8s; }
+.f .flap > div { opacity: .85; }
+.ft { transform-origin: 50% 100%; transform: perspective(900px) rotateX(180deg); margin-top: calc(var(--f) * -1); }
+.fb { transform-origin: 50% 0; transform: perspective(900px) rotateX(-180deg); margin-bottom: calc(var(--f) * -1); transition-delay: .25s; }
+.f .flap { transform: perspective(900px) rotateX(0); margin: 0; }
+
+.tie { position: absolute; left: 0; right: 0; top: 0; height: var(--m); z-index: 3; pointer-events: none; transition: opacity .5s; }
+.f .tie { opacity: 0; }
+.cover { position: absolute; left: 0; right: 0; top: 13%; text-align: center; font-size: 1.5em; font-weight: 700; text-shadow: 0 1px 0 #fff6; transition: opacity .6s; }
+.hint2 { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font-size: 1.05em; opacity: .75; animation: pulse 2s ease-in-out infinite; transition: opacity .6s; }
+.u .cover, .u .hint2 { opacity: 0; }
+@keyframes pulse { 50% { opacity: .35; } }
+.string { position: absolute; left: -2%; right: -2%; top: 60%; height: 5px; border-radius: 3px; box-shadow: 0 2px 3px #0005;
+  background: repeating-linear-gradient(115deg, #8b6a3b 0 3px, #b59158 3px 6px); }
+.u .string { animation: slip 1.2s .55s ease-in forwards; }
+@keyframes slip { to { transform: translateY(90px) rotate(4deg) scaleX(.7); opacity: 0; } }
+.bow { position: absolute; left: 50%; top: 60%; width: 96px; transform: translate(-50%, -50%); filter: drop-shadow(0 2px 2px #0006);
+  transition: transform .7s .35s cubic-bezier(.6, -.3, .4, 1.3), opacity .6s .5s; }
+.u .bow { transform: translate(-50%, -30%) scale(.1) rotate(70deg); opacity: 0; }
+
+.body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 2.6s cubic-bezier(.2, .7, .2, 1); }
+.o .body { grid-template-rows: 1fr; }
+.in { overflow: hidden; min-height: 0; }
+.txt { padding: 1.4rem clamp(1.3rem, 6vw, 3rem) 2.6rem; }
+.txt p { margin: 0 0 1.1em; opacity: 0; transform: translateY(10px); transition: opacity 1s calc(var(--i) * .45s + 1.1s), transform 1s calc(var(--i) * .45s + 1.1s); }
+.o .txt p { opacity: 1; transform: none; }
+.txt b { color: #6a2a1c; font-weight: 700; }
+.txt i { color: #5a4326; }
+
+@media (prefers-reduced-motion: reduce) { .fl { display: none; } .cue, .paper, .paper::after, .pkt, .zone::before, .heart, .hint2 { animation: none; } }
+
+/* ---------- the gift button ---------- */
+.openwrap { position: relative; justify-self: center; margin-top: 1.2rem; }
+.openwrap::before { content: ""; position: absolute; inset: -4px; border: 1px solid var(--gold); border-radius: 3px; opacity: 0; pointer-events: none; animation: ring 2.6s 4.6s ease-out infinite; }
+@keyframes ring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.3, 1.9); opacity: 0; } }
+.gate .open { position: relative; overflow: hidden; margin-top: 0; }
+.gate .open::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%); background: linear-gradient(105deg, transparent 35%, #ffffff66 50%, transparent 65%); animation: shine 3.4s 4.8s ease-in-out infinite; }
+@keyframes shine { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+.beat { display: inline-block; animation: pulseemoji 1.3s 4.6s ease-in-out infinite; }
+@keyframes pulseemoji { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.2); } }
+.gate .open:active { transform: scale(.96); }
+
+/* ---------- opening: hearts burst, heart swells, golden bloom ---------- */
+.gate em { transition: opacity .8s; }
+.gate.leaving em { opacity: 0; }
+.gate.leaving .open { animation: press .8s forwards; }
+@keyframes press { 0% { opacity: 1; transform: scale(1); } 30% { opacity: 1; transform: scale(.92); background: var(--gold); color: #1a1305; } 100% { opacity: 0; transform: scale(1.25); background: var(--gold); color: #1a1305; } }
+.gate.leaving .heartname { animation: swell 2.2s .3s cubic-bezier(.5, 0, .9, .6) forwards; }
+@keyframes swell { to { transform: scale(2); opacity: 0; filter: blur(8px) brightness(2); } }
+.burst { position: absolute; left: 50%; top: 50%; pointer-events: none; z-index: 3; }
+.burst span { position: absolute; font-size: 24px; opacity: 0; animation: fly 1.9s cubic-bezier(.1, .7, .3, 1) forwards; }
+@keyframes fly { 0% { transform: translate(-50%, -50%) scale(.3); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)) scale(1.2); opacity: 0; } }
+.veil { position: fixed; inset: 0; z-index: 9; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 48%, #fff3d4 0%, #f3d98f 20%, #e8607a66 52%, #07080b 100%); }
+.veil.in { animation: veilin 2.3s cubic-bezier(.6, 0, .3, 1) forwards; }
+@keyframes veilin { from { opacity: 0; clip-path: circle(0% at 50% 48%); } 35% { opacity: 1; } to { opacity: 1; clip-path: circle(140% at 50% 48%); } }
+.veil.out { opacity: 1; animation: veilout 3.4s .3s ease-in-out forwards; }
+@keyframes veilout { to { opacity: 0; } }
+
+/* ---------- cinematic reveal of the inside ---------- */
+.show .bar { transition: height 3.4s .8s cubic-bezier(.2, .7, .2, 1); }
+.show .layout { animation: dolly 16s cubic-bezier(.2, .6, .2, 1) both; }
+@keyframes dolly { from { transform: scale(1.05); } to { transform: scale(1); } }
+.show .frame { animation: rack 3.6s 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rack { from { opacity: 0; filter: blur(14px) brightness(2); transform: translateY(18px) scale(1.04); } to { opacity: 1; filter: none; transform: none; } }
+.show .plaque, .show .copy > * { animation: cine 2.2s ease both; }
+@keyframes cine { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.show .plaque { animation-delay: 3.6s; }
+.copy > :nth-child(1) { animation-delay: 2.4s !important; } .copy > :nth-child(2) { animation-delay: 2.9s !important; }
+.copy > :nth-child(3) { animation-delay: 3.4s !important; } .copy > :nth-child(4) { animation-delay: 3.9s !important; }
+.copy > :nth-child(5) { animation-delay: 4.4s !important; } .copy > :nth-child(6) { animation-delay: 4.8s !important; }
+.show .copy > .cue { animation: cine 2.2s 5.2s ease both, bob 2.2s 7.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .veil, .burst { display: none; }
+  .show .layout, .show .frame, .show .plaque, .show .copy > *, .heartname, .openwrap::before, .gate .open::after, .beat { animation: none !important; }
+}
+
+/* ---------- themed scrollbar (gold on dark) ---------- */
+:root { color-scheme: dark; }
+html { scrollbar-width: thin; scrollbar-color: #b88f4a #0b0c10; } /* Firefox */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0b0c10; box-shadow: inset 1px 0 0 #d9b26a14; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #f3d98f, #b88f4a 55%, #8a5f28); border-radius: 10px; border: 2px solid #0b0c10; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ffe9b0, #d9b26a 55%, #a97c32); }
+::selection { background: #e8607a66; color: #fff4e0; }
